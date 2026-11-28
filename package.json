@@ -1,0 +1,39 @@
+{
+  "name": "web-builder-sg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI website builder that generates LifeSG Design System layouts from a prompt (Next.js + LangGraph.js)",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "agent:try": "tsx --env-file=.env.local scripts/try-agent.ts"
+  },
+  "dependencies": {
+    "@floating-ui/react": "^0.27.20",
+    "@langchain/anthropic": "^1.6.6",
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.5",
+    "@langchain/openai": "^1.8.5",
+    "@lifesg/react-design-system": "3.5.0",
+    "@lifesg/react-icons": "^1.23.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "styled-components": "^6.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.12"
+  }
+}
