@@ -8,7 +8,7 @@ matching React **Code**.
 
 - **Frontend:** Next.js 16 (App Router) + React 19 + LifeSG Design System v3.5
 - **Backend:** Next.js API route (Node.js) running a **LangGraph.js** agent (plan → generate → validate → codegen)
-- **LLM:** Anthropic Claude (default) or OpenAI, via LangChain
+- **LLM:** Anthropic (default) or OpenAI, via LangChain
 
 ---
 
@@ -28,7 +28,7 @@ npm run dev                     # http://localhost:3000
 |---|---|---|
 | `LLM_PROVIDER` | `anthropic` | `anthropic` or `openai` |
 | `ANTHROPIC_API_KEY` | – | required for Anthropic |
-| `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | |
+| `ANTHROPIC_MODEL` | see `.env.example` | model name |
 | `OPENAI_API_KEY` / `OPENAI_MODEL` | – | both required when `LLM_PROVIDER=openai` |
 | `MAX_GENERATION_RETRIES` | `2` | self-correction attempts after validation errors (0–5) |
 
@@ -73,7 +73,7 @@ flowchart LR
     CAT[("Component catalog<br/>zod schemas")]
   end
 
-  LLM[("LLM<br/>Claude or OpenAI")]
+  LLM[("LLM<br/>Anthropic or OpenAI")]
 
   UG -- "POST prompt" --> PL
   CG -- "SSE: step, result, error" --> UG
