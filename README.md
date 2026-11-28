@@ -28,7 +28,7 @@ npm run dev                     # http://localhost:3000
 |---|---|---|
 | `LLM_PROVIDER` | `anthropic` | `anthropic` or `openai` |
 | `ANTHROPIC_API_KEY` | – | required for Anthropic |
-| `ANTHROPIC_MODEL` | see `.env.example` | model name |
+| `ANTHROPIC_MODEL` | – | required for Anthropic: any current model your key can access |
 | `OPENAI_API_KEY` / `OPENAI_MODEL` | – | both required when `LLM_PROVIDER=openai` |
 | `MAX_GENERATION_RETRIES` | `2` | self-correction attempts after validation errors (0–5) |
 
@@ -176,7 +176,6 @@ src/
    ├─ sse.ts                   Server-Sent Events helpers
    └─ agent/                   llm.ts, prompts.ts, state.ts, nodes.ts, graph.ts, steps.ts
 scripts/try-agent.ts           run the agent from the terminal
-DESIGN.md                      detailed design notes
 ```
 
 ---

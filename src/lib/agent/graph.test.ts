@@ -68,6 +68,7 @@ describe("extractJson", () => {
 describe("llm config", () => {
   it("explains a missing API key", () => {
     expect(() => getModel({ LLM_PROVIDER: "anthropic" })).toThrow(LLMConfigError);
+    expect(() => getModel({ LLM_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "k" })).toThrow(/ANTHROPIC_MODEL/);
     expect(() => getModel({ LLM_PROVIDER: "openai", OPENAI_API_KEY: "k" })).toThrow(/OPENAI_MODEL/);
     expect(() => getModel({ LLM_PROVIDER: "other" })).toThrow(/Unknown LLM_PROVIDER/);
   });

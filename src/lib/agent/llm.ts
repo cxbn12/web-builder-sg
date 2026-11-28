@@ -18,9 +18,10 @@ export function getModel(env: Env = process.env): BaseChatModel {
 
   if (provider === "anthropic") {
     if (!env.ANTHROPIC_API_KEY) throw new LLMConfigError("ANTHROPIC_API_KEY is not set in .env.local");
+    if (!env.ANTHROPIC_MODEL) throw new LLMConfigError("ANTHROPIC_MODEL is not set in .env.local");
     return new ChatAnthropic({
       apiKey: env.ANTHROPIC_API_KEY,
-      model: env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
+      model: env.ANTHROPIC_MODEL,
       maxTokens: MAX_TOKENS,
       maxRetries: 2,
     });
